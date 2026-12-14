@@ -22,10 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Build pages from the feed
-        # Substack sits behind Cloudflare, which answers 403 to GitHub runner IPs.
+        # Substack sits behind Cloudflare, which often answers 403 to GitHub runner IPs.
         # --soft-fail keeps the run green and the pages as they are when that happens;
         # tools/giornale-sync.sh does the same job from a residential connection.
         run: python3 tools/build_giornale.py --soft-fail
