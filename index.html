@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PappaPod · lo show di Paolo Puglielli</title>
-<meta name="description" content="PappaPod è lo show in cui Paolo Puglielli fa troppe ricerche sui suoi ospiti e poi bippa metà delle risposte. Episodi interi su YouTube e Spotify.">
+<title>PappaPod con Paolo Puglielli</title>
+<meta name="description" content="PappaPod con Paolo Puglielli: lo show in cui Paolo fa troppe ricerche sui suoi ospiti e poi bippa metà delle risposte. Episodi interi su YouTube e Spotify.">
 <link rel="canonical" href="https://pappapod.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pappapod.com/">
-<meta property="og:title" content="PappaPod · lo show di Paolo Puglielli">
+<meta property="og:title" content="PappaPod con Paolo Puglielli">
 <meta property="og:description" content="Lo show dove faccio troppe ricerche sugli ospiti e poi bippo metà delle risposte.">
 <meta property="og:image" content="https://pappapod.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,14 +27,14 @@ h1,h2,h3,.btn{font-family:"TT",-apple-system,sans-serif;font-weight:700;letter-s
 
 header{background:var(--blue);color:var(--yellow);overflow:hidden}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 0 72px}
-.logo{width:min(440px,90%);height:auto;display:block;transform:rotate(-3deg);filter:drop-shadow(0 6px 0 rgba(71,20,43,.35))}
+.logo{width:min(440px,90%);height:auto;display:block;transform:rotate(-3deg)}
 .tag{font-family:"TT",sans-serif;font-size:clamp(24px,3.2vw,34px);line-height:1.2;margin:32px 0 28px;color:#fff;max-width:18ch}
 .tag em{font-style:normal;background:var(--plum);color:var(--yellow);padding:0 .25em;border-radius:6px}
-.cover{width:100%;border-radius:22px;box-shadow:0 18px 0 var(--plum),0 30px 60px rgba(0,0,0,.25);transform:rotate(2.5deg)}
+.cover{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:22px;transform:rotate(2.5deg)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:18px;padding:14px 22px;border-radius:999px;background:var(--yellow);color:var(--plum);border:3px solid var(--plum);box-shadow:0 5px 0 var(--plum);transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--plum)}
-.btn.alt{background:var(--plum);color:var(--yellow);border-color:var(--yellow);box-shadow:0 5px 0 var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:18px;padding:14px 22px;border-radius:999px;background:var(--yellow);color:var(--plum);border:3px solid var(--plum);transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:var(--plum);color:var(--yellow);border-color:var(--yellow)}
 .btn svg{width:22px;height:22px;flex:none}
 
 section{padding:80px 0}
@@ -42,7 +42,7 @@ h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin-bottom:28px}
 .kicker{display:inline-block;font:700 14px/1 "TT",sans-serif;text-transform:uppercase;letter-spacing:.12em;background:var(--plum);color:var(--yellow);padding:8px 12px;border-radius:6px;margin-bottom:16px}
 
 .ep{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}
-.player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:4px solid var(--plum);box-shadow:0 10px 0 var(--plum);background:#000;cursor:pointer}
+.player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:4px solid var(--plum);background:#000;cursor:pointer}
 .player img,.player iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--yellow);border:4px solid var(--plum);display:grid;place-items:center;transition:transform .15s}
 .player:hover .play{transform:scale(1.08)}
@@ -53,7 +53,7 @@ h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin-bottom:28px}
 .about{background:var(--plum);color:var(--yellow)}
 .about .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .about p{margin-bottom:16px;color:#fff6d6}
-.card{background:var(--yellow);color:var(--plum);border-radius:18px;padding:28px;transform:rotate(-1.5deg);box-shadow:0 10px 0 var(--ink)}
+.card{background:var(--yellow);color:var(--plum);border-radius:18px;padding:28px;transform:rotate(-1.5deg)}
 .card h3{font-size:22px;margin-bottom:10px}
 .card p{color:var(--plum);margin:0}
 
@@ -68,6 +68,8 @@ h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin-bottom:28px}
 footer{padding:48px 0;text-align:center}
 footer .big{font:700 clamp(26px,4vw,40px)/1.1 "TT",sans-serif;margin-bottom:12px}
 footer small{opacity:.7}
+.collab{margin:0 0 18px;font-size:17px}
+.collab a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 @media (max-width:820px){
  .hero,.ep,.about .cols{grid-template-columns:1fr}
@@ -149,7 +151,8 @@ footer small{opacity:.7}
 <footer>
  <div class="wrap">
   <p class="big">Iscriviti. E rispondi ai messaggi.</p>
-  <small>PappaPod · lo show di <a href="https://www.instagram.com/pappapaolo/" target="_blank" rel="noopener">Paolo Puglielli</a> · Milano</small>
+  <p class="collab">Collab, ospiti, proposte? <a href="https://ig.me/m/pappapaolo" target="_blank" rel="noopener">Scrivimi in DM su Instagram @pappapaolo</a></p>
+  <small>PappaPod con Paolo Puglielli · Milano</small>
  </div>
 </footer>
 
