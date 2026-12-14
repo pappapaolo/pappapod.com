@@ -22,6 +22,7 @@ import shutil
 import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -44,7 +45,7 @@ MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
 
 # ---------------------------------------------------------------- feed
 
-def fetch_feed(url):
+def fetch_feed(url, soft_fail=False):
     req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (compatible; pappapod-giornale/1.0; +https://pappapod.com/giornale/)",
         "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.5",
@@ -54,9 +55,17 @@ def fetch_feed(url):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read()
-        except Exception as e:  # network hiccup or Substack rate limit
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code == 403:  # Cloudflare blocks datacenter IPs (e.g. GitHub runners); retrying won't help
+                break
+            time.sleep(5 * (attempt + 1))
+        except Exception as e:  # network hiccup
             last = e
             time.sleep(5 * (attempt + 1))
+    if soft_fail:
+        print(f"::warning::Feed Substack non raggiungibile ({last}); pagine lasciate come sono.")
+        raise SystemExit(0)
     raise SystemExit(f"Feed non raggiungibile: {last}")
 
 
@@ -505,11 +514,13 @@ def write_if_changed(path, text):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--feed", help="local RSS file instead of the live feed")
+    ap.add_argument("--soft-fail", action="store_true",
+                    help="if the feed can't be fetched, warn and exit 0 without touching pages")
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."),
                     help="site root (default: repo root)")
     args = ap.parse_args()
 
-    data = open(args.feed, "rb").read() if args.feed else fetch_feed(FEED_URL)
+    data = open(args.feed, "rb").read() if args.feed else fetch_feed(FEED_URL, args.soft_fail)
     feed_posts = parse_feed(data)
     out = os.path.join(args.out, "giornale")
     manifest_path = os.path.join(out, "posts.json")
