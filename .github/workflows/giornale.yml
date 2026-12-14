@@ -1,0 +1,47 @@
+name: Giornale
+
+# Rebuilds /giornale/ from the Substack feed (https://pappapod.substack.com/feed)
+# and commits the pages back to main. Pages from GITHUB_TOKEN pushes still deploy.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: giornale
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build pages from the feed
+        run: python3 tools/build_giornale.py
+
+      - name: Commit and push changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A giornale
+          if git diff --cached --quiet; then
+            echo "Giornale invariato."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Giornale: aggiorna dal feed Substack"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 5
+          done
+          # Belt and braces: ask Pages to rebuild in case the bot push didn't trigger it.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null || true
