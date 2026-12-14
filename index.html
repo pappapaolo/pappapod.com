@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PappaPod · lo show di Paolo Puglielli</title>
+<meta name="description" content="PappaPod è lo show in cui Paolo Puglielli fa troppe ricerche sui suoi ospiti e poi bippa metà delle risposte. Episodi interi su YouTube e Spotify.">
+<link rel="canonical" href="https://pappapod.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pappapod.com/">
+<meta property="og:title" content="PappaPod · lo show di Paolo Puglielli">
+<meta property="og:description" content="Lo show dove faccio troppe ricerche sugli ospiti e poi bippo metà delle risposte.">
+<meta property="og:image" content="https://pappapod.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2F7AA3">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/tiktoksans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"TT";src:url(/fonts/tiktoksans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--blue:#2F7AA3;--yellow:#FCF19C;--plum:#47142B;--ink:#1d0a13}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:18px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--plum);background:var(--yellow)}
+a{color:inherit}
+h1,h2,h3,.btn{font-family:"TT",-apple-system,sans-serif;font-weight:700;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+header{background:var(--blue);color:var(--yellow);overflow:hidden}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 0 72px}
+.logo{width:min(440px,90%);height:auto;display:block;transform:rotate(-3deg);filter:drop-shadow(0 6px 0 rgba(71,20,43,.35))}
+.tag{font-family:"TT",sans-serif;font-size:clamp(24px,3.2vw,34px);line-height:1.2;margin:32px 0 28px;color:#fff;max-width:18ch}
+.tag em{font-style:normal;background:var(--plum);color:var(--yellow);padding:0 .25em;border-radius:6px}
+.cover{width:100%;border-radius:22px;box-shadow:0 18px 0 var(--plum),0 30px 60px rgba(0,0,0,.25);transform:rotate(2.5deg)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:18px;padding:14px 22px;border-radius:999px;background:var(--yellow);color:var(--plum);border:3px solid var(--plum);box-shadow:0 5px 0 var(--plum);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--plum)}
+.btn.alt{background:var(--plum);color:var(--yellow);border-color:var(--yellow);box-shadow:0 5px 0 var(--ink)}
+.btn svg{width:22px;height:22px;flex:none}
+
+section{padding:80px 0}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin-bottom:28px}
+.kicker{display:inline-block;font:700 14px/1 "TT",sans-serif;text-transform:uppercase;letter-spacing:.12em;background:var(--plum);color:var(--yellow);padding:8px 12px;border-radius:6px;margin-bottom:16px}
+
+.ep{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}
+.player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:4px solid var(--plum);box-shadow:0 10px 0 var(--plum);background:#000;cursor:pointer}
+.player img,.player iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--yellow);border:4px solid var(--plum);display:grid;place-items:center;transition:transform .15s}
+.player:hover .play{transform:scale(1.08)}
+.play::after{content:"";border-left:26px solid var(--plum);border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:8px}
+.ep h3{font-size:28px;line-height:1.15;margin-bottom:12px}
+.ep p{margin-bottom:22px}
+
+.about{background:var(--plum);color:var(--yellow)}
+.about .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about p{margin-bottom:16px;color:#fff6d6}
+.card{background:var(--yellow);color:var(--plum);border-radius:18px;padding:28px;transform:rotate(-1.5deg);box-shadow:0 10px 0 var(--ink)}
+.card h3{font-size:22px;margin-bottom:10px}
+.card p{color:var(--plum);margin:0}
+
+.clips{background:var(--blue);color:#fff}
+.clips h2{color:var(--yellow)}
+.social{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+.social a{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:rgba(255,255,255,.1);border:3px solid var(--yellow);border-radius:18px;padding:22px;transition:background .15s,transform .15s}
+.social a:hover{background:var(--yellow);color:var(--plum);transform:translateY(-3px)}
+.social b{font:700 22px/1.1 "TT",sans-serif}
+.social span{font-size:15px;opacity:.85}
+
+footer{padding:48px 0;text-align:center}
+footer .big{font:700 clamp(26px,4vw,40px)/1.1 "TT",sans-serif;margin-bottom:12px}
+footer small{opacity:.7}
+
+@media (max-width:820px){
+ .hero,.ep,.about .cols{grid-template-columns:1fr}
+ .hero{padding:40px 0 56px;gap:40px}
+ .cover{max-width:420px;transform:rotate(1.5deg);width:92%;margin:0 auto 12px}
+ .logo{width:78%;margin-left:10px}
+ .social{grid-template-columns:1fr 1fr}
+ section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap hero">
+  <div>
+   <img class="logo" src="/img/logo.svg" alt="PappaPod" width="176" height="115">
+   <p class="tag">Lo show dove faccio troppe ricerche sugli ospiti e poi <em>bippo</em> metà delle risposte.</p>
+   <div class="btns">
+    <a class="btn" href="https://www.youtube.com/@pappapod" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>Guarda su YouTube</a>
+    <a class="btn alt" href="https://open.spotify.com/show/5gtnvWeXn9iUH0pM5c7UKO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1 .25c-2.85-1.74-6.43-2.13-10.65-1.17a.75.75 0 1 1-.33-1.46c4.62-1.06 8.58-.6 11.74 1.33.36.22.47.69.25 1.05zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.26-2-8.23-2.59-12.08-1.42a.94.94 0 1 1-.55-1.8c4.4-1.33 9.87-.69 13.6 1.62.45.27.59.85.32 1.29zm.13-3.4C15.18 8.3 8.72 8.08 4.98 9.22a1.13 1.13 0 1 1-.65-2.16c4.29-1.3 11.42-1.05 15.92 1.62a1.13 1.13 0 0 1-1.15 1.94z"/></svg>Ascolta su Spotify</a>
+   </div>
+  </div>
+  <img class="cover" src="/img/cover.jpg" alt="Copertina di PappaPod" width="900" height="900">
+ </div>
+</header>
+
+<main>
+ <section id="episodio">
+  <div class="wrap">
+   <span class="kicker">Ultimo episodio</span>
+   <div class="ep">
+    <div class="player" id="player" role="button" tabindex="0" aria-label="Guarda l'episodio">
+     <img src="/img/ep1.jpg" alt="Giuseppe Paternò Raddusa a PappaPod" loading="lazy" width="1280" height="720">
+     <span class="play"></span>
+    </div>
+    <div>
+     <h3>Scrive di delitti per lavoro: Giuseppe Paternò Raddusa</h3>
+     <p>Sceneggiatore di <i>Maschile singolare</i> e autore di <i>Demoni urbani</i>. Un'ora e mezza di cinema, true crime, ricerche eccessive da parte mia e qualche bip.</p>
+     <div class="btns">
+      <a class="btn" href="https://youtu.be/Sl-lVsQuU88" target="_blank" rel="noopener">YouTube</a>
+      <a class="btn alt" href="https://open.spotify.com/show/5gtnvWeXn9iUH0pM5c7UKO" target="_blank" rel="noopener">Spotify</a>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="about" id="show">
+  <div class="wrap cols">
+   <div>
+    <span class="kicker" style="background:var(--yellow);color:var(--plum)">Lo show</span>
+    <h2>Ciao, sono Paolo e questo è il PappaPod.</h2>
+    <p>Ogni settimana invito qualcuno che stimo, mi preparo come se dovessi testimoniare in tribunale (forse troppo) e gli faccio le domande che di solito non si fanno.</p>
+    <p>Si ride, si divaga, a volte si dice una cosa che non si poteva dire e allora si bippa. Le cose bippate restano bippate. Non chiedete.</p>
+   </div>
+   <div style="align-self:center">
+    <div class="card">
+     <h3>La Pappa Card</h3>
+     <p>Le domande troppo personali non le faccio io: le pesco dalla Pappa Card. Così la colpa è del cartoncino.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="clips" id="clip">
+  <div class="wrap">
+   <h2>Le clip, ogni giorno</h2>
+   <div class="social">
+    <a href="https://www.instagram.com/pappa.pod/" target="_blank" rel="noopener"><b>Instagram</b><span>@pappa.pod</span></a>
+    <a href="https://www.tiktok.com/@pappa.pod" target="_blank" rel="noopener"><b>TikTok</b><span>@pappa.pod</span></a>
+    <a href="https://www.youtube.com/@pappapod/shorts" target="_blank" rel="noopener"><b>Shorts</b><span>@pappapod</span></a>
+    <a href="https://open.spotify.com/show/5gtnvWeXn9iUH0pM5c7UKO" target="_blank" rel="noopener"><b>Spotify</b><span>episodi interi</span></a>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p class="big">Iscriviti. E rispondi ai messaggi.</p>
+  <small>PappaPod · lo show di <a href="https://www.instagram.com/pappapaolo/" target="_blank" rel="noopener">Paolo Puglielli</a> · Milano</small>
+ </div>
+</footer>
+
+<script>
+const p=document.getElementById('player');
+function play(){p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/Sl-lVsQuU88?autoplay=1&rel=0" title="PappaPod ep. 1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';p.style.cursor='default';p.onclick=null;p.onkeydown=null}
+p.onclick=play;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}};
+</script>
+</body>
+</html>
