@@ -1,0 +1,61 @@
+@font-face{font-family:"TT";src:url(/fonts/tiktoksans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#111;--mute:#6b6b6b;--line:#e6e6e6;--bg:#fff;--blue:#2F7AA3;
+--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;--bold:"TT",var(--sans);
+--serif:"Iowan Old Style",Charter,Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left)) env(safe-area-inset-bottom)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font:700 15px/1 var(--bold)}
+.top a{text-decoration:none;display:flex;align-items:center;gap:10px}
+.top img{width:34px;height:34px;border-radius:8px}
+.top .cta{font:600 14px var(--sans);color:var(--mute)}
+/* list (newsletter index + home) */
+.nl-head{padding:48px 0 8px}
+.nl-head h1,.nl-head h2{font:700 34px/1.05 var(--bold);letter-spacing:-.02em}
+.nl-head p{color:var(--mute);margin-top:8px}
+.list{list-style:none;padding:0}
+.item a{display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.item:first-child a{border-top:1px solid var(--line)}
+.item img{width:96px;height:96px;object-fit:cover;border-radius:6px;flex:none}
+.item .meta{font-size:13px;color:var(--mute)}
+.item h3{font:700 20px/1.2 var(--bold);letter-spacing:-.01em;margin:4px 0 6px}
+.item p.dek{font-size:15px;line-height:1.45;color:#333}
+.item a:hover h3{text-decoration:underline}
+@media(min-width:600px){.item img{width:150px;height:150px}.item h3{font-size:23px}}
+.soon{padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--mute)}
+/* article */
+.hed{padding:40px 0 28px}
+.hed .meta{font-size:14px;color:var(--mute)}
+.hed h1{font:700 clamp(32px,7vw,48px)/1.06 var(--bold);letter-spacing:-.02em;margin:10px 0 14px;text-wrap:balance}
+.hed .dek{font:clamp(19px,2.6vw,22px)/1.4 var(--serif);color:#333}
+.hero{margin:0 0 32px}.hero img{width:100%;border-radius:6px}
+.body{font:19px/1.65 var(--serif)}
+.body>*+*{margin-top:1em}
+.body .q{font:700 17px/1.4 var(--sans);margin-top:2em}
+.body .q+p{margin-top:.5em}
+.body h2,.body h3,.body h4{font:700 24px/1.2 var(--bold);margin-top:1.8em;letter-spacing:-.01em}
+.body blockquote{font:700 clamp(24px,4.5vw,30px)/1.2 var(--bold);letter-spacing:-.015em;margin:1.6em 0;padding-left:18px;border-left:4px solid var(--ink)}
+.body figure{margin:1.8em 0}.body figure img,.body>img{border-radius:6px}
+.body figcaption{font:13px/1.4 var(--sans);color:var(--mute);margin-top:8px}
+.body a{text-underline-offset:3px}
+.body ul,.body ol{padding-left:1.3em}.body li+li{margin-top:.35em}
+.body hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
+.body .embed{position:relative;aspect-ratio:16/9}.body .embed.audio{aspect-ratio:auto;height:232px}
+.body .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:6px}
+.body .footnote{font:14px/1.5 var(--sans);color:var(--mute);display:flex;gap:.5em}
+.body a.fn{font-size:.7em;vertical-align:super;text-decoration:none}
+/* subscribe */
+.sub{margin:48px 0;padding:24px;border:1px solid var(--line);border-radius:12px}
+.sub h2{font:700 22px/1.2 var(--bold)}
+.sub p{color:var(--mute);font-size:15px;margin:6px 0 16px}
+.sub form{display:flex;gap:8px}
+.sub input{flex:1;min-width:0;height:50px;padding:0 14px;border:1px solid #ccc;border-radius:10px;font:16px var(--sans);background:#fff;color:var(--ink)}
+.sub input:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:transparent}
+.sub button{height:50px;padding:0 20px;border:0;border-radius:10px;background:#000;color:#fff;font:700 16px var(--bold);cursor:pointer}
+.more h2{font:700 15px var(--bold);margin:0 0 4px}
+footer{padding:36px 0 48px;font-size:14px;color:var(--mute);display:flex;gap:18px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.sr{position:absolute;left:-9999px}

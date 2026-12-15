@@ -1,6 +1,6 @@
-name: Giornale
+name: Newsletter
 
-# Rebuilds /giornale/ from the Substack feed (https://pappapod.substack.com/feed)
+# Rebuilds /newsletter/ from the Substack feed (https://pappapod.substack.com/feed)
 # and commits the pages back to main. Pages from GITHUB_TOKEN pushes still deploy.
 on:
   schedule:
@@ -14,7 +14,7 @@ permissions:
   pages: write
 
 concurrency:
-  group: giornale
+  group: newsletter
   cancel-in-progress: false
 
 jobs:
@@ -27,21 +27,21 @@ jobs:
       - name: Build pages from the feed
         # Substack sits behind Cloudflare, which often answers 403 to GitHub runner IPs.
         # --soft-fail keeps the run green and the pages as they are when that happens;
-        # tools/giornale-sync.sh does the same job from a residential connection.
-        run: python3 tools/build_giornale.py --soft-fail
+        # tools/newsletter-sync.sh does the same job from a residential connection.
+        run: python3 tools/build_newsletter.py --soft-fail
 
       - name: Commit and push changes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A giornale
+          git add -A newsletter index.html
           if git diff --cached --quiet; then
-            echo "Giornale invariato."
+            echo "Newsletter invariato."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Giornale: aggiorna dal feed Substack"
+          git commit -m "Newsletter: aggiorna dal feed Substack"
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && break
             sleep 5

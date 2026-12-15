@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build the PappaPod Giornale (/giornale/) from the Substack RSS feed.
+"""Build the PappaPod Newsletter (/newsletter/) from the Substack RSS feed.
 
 Substack is only the backend: this script reads the feed, cleans each post's
 HTML and writes static pages styled like the rest of pappapod.com.
 
-    python3 tools/build_giornale.py                  # real feed
-    python3 tools/build_giornale.py --feed file.xml  # local fixture
-    python3 tools/build_giornale.py --out /tmp/site  # write elsewhere
+    python3 tools/build_newsletter.py                  # real feed
+    python3 tools/build_newsletter.py --feed file.xml  # local fixture
+    python3 tools/build_newsletter.py --out /tmp/site  # write elsewhere
 
 Python 3 stdlib only. Output is deterministic, so an unchanged feed leaves
 the pages untouched and the GitHub Action commits nothing.
@@ -47,7 +47,7 @@ MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
 
 def fetch_feed(url, soft_fail=False):
     req = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; pappapod-giornale/1.0; +https://pappapod.com/giornale/)",
+        "User-Agent": "Mozilla/5.0 (compatible; pappapod-newsletter/1.0; +https://pappapod.com/newsletter/)",
         "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.5",
     })
     last = None
@@ -168,9 +168,9 @@ def rewrite_href(href, known_slugs):
         m = re.match(r"^/p/([^/?#]+)", u.path)
         if m:
             slug = slug_from_link("/p/" + m.group(1))
-            return f"/giornale/{slug}/" + (f"#{u.fragment}" if u.fragment else "")
+            return f"/newsletter/{slug}/" + (f"#{u.fragment}" if u.fragment else "")
         if u.path in ("", "/", "/archive"):
-            return "/giornale/"
+            return "/newsletter/"
     return href
 
 
@@ -300,93 +300,65 @@ def cdn_origin(url):
 
 CSS = r"""
 @font-face{font-family:"TT";src:url(/fonts/tiktoksans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--bg:#2F7AA3;--ink:#FCF19C;--hi:#fff;--deep:#245f80;--line:rgba(252,241,156,.35);
---sans:"TT",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
---serif:"Iowan Old Style","Charter","Source Serif Pro",Georgia,"Times New Roman",serif;
---pad:clamp(22px,5vw,56px)}
+:root{--ink:#111;--mute:#6b6b6b;--line:#e6e6e6;--bg:#fff;--blue:#2F7AA3;
+--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;--bold:"TT",var(--sans);
+--serif:"Iowan Old Style",Charter,Georgia,serif}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:18px/1.6 var(--serif);-webkit-font-smoothing:antialiased;
-padding:0 max(var(--pad),env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--pad),env(safe-area-inset-left))}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{max-width:100%;height:auto;display:block}
-.wrap{max-width:1120px;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:2px solid var(--ink);
-font:700 14px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
-.top a{text-decoration:none}
-.top .home{display:flex;align-items:center;gap:10px}
-.top .home img{width:32px;height:32px;border-radius:7px}
-.top .cta{border:2px solid var(--ink);border-radius:999px;padding:9px 14px}
-.top .cta:hover{background:var(--ink);color:var(--bg)}
-.mast{padding:clamp(36px,7vw,84px) 0 clamp(28px,5vw,56px);border-bottom:2px solid var(--ink)}
-.mast h1{font:700 clamp(68px,17vw,212px)/.82 var(--sans);letter-spacing:-.045em;margin-left:-.04em}
-.mast p{font:italic clamp(19px,2.4vw,26px)/1.35 var(--serif);max-width:30ch;margin-top:clamp(18px,3vw,30px)}
-.kicker{font:700 13px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase}
-/* issue list */
-.issues{list-style:none;padding:0}
-.issue{border-bottom:1px solid var(--line)}
-.issue a{display:grid;grid-template-columns:1fr;gap:18px;padding:clamp(28px,4vw,44px) 0;text-decoration:none}
-.issue h2{font:700 clamp(30px,5.2vw,56px)/1.02 var(--sans);letter-spacing:-.02em;color:var(--hi);margin:10px 0 12px;text-wrap:balance}
-.issue p.dek{font-size:clamp(18px,2vw,21px);line-height:1.45;max-width:46ch}
-.issue img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
-.issue a:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-@media(min-width:760px){.issue a{grid-template-columns:1fr minmax(220px,38%);gap:48px;align-items:center}
-.issue.first a{grid-template-columns:1fr 1fr}.issue.first h2{font-size:clamp(44px,6.4vw,80px)}.issue img{order:2}}
-.empty{padding:clamp(40px,8vw,96px) 0;display:grid;gap:36px;border-bottom:1px solid var(--line)}
-.empty h2{font:700 clamp(40px,7vw,84px)/.98 var(--sans);margin-top:12px;letter-spacing:-.03em;color:var(--hi);max-width:12ch}
-.empty p:not(.kicker){font-size:clamp(19px,2.2vw,23px);max-width:34ch}
-.empty img{width:min(72%,380px);border-radius:10px;transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.25)}
-@media(min-width:760px){.empty{grid-template-columns:1.3fr 1fr;align-items:center}.empty img{justify-self:end}}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left)) env(safe-area-inset-bottom)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font:700 15px/1 var(--bold)}
+.top a{text-decoration:none;display:flex;align-items:center;gap:10px}
+.top img{width:34px;height:34px;border-radius:8px}
+.top .cta{font:600 14px var(--sans);color:var(--mute)}
+/* list (newsletter index + home) */
+.nl-head{padding:48px 0 8px}
+.nl-head h1,.nl-head h2{font:700 34px/1.05 var(--bold);letter-spacing:-.02em}
+.nl-head p{color:var(--mute);margin-top:8px}
+.list{list-style:none;padding:0}
+.item a{display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.item:first-child a{border-top:1px solid var(--line)}
+.item img{width:96px;height:96px;object-fit:cover;border-radius:6px;flex:none}
+.item .meta{font-size:13px;color:var(--mute)}
+.item h3{font:700 20px/1.2 var(--bold);letter-spacing:-.01em;margin:4px 0 6px}
+.item p.dek{font-size:15px;line-height:1.45;color:#333}
+.item a:hover h3{text-decoration:underline}
+@media(min-width:600px){.item img{width:150px;height:150px}.item h3{font-size:23px}}
+.soon{padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--mute)}
 /* article */
-.hed{padding:clamp(36px,7vw,88px) 0 clamp(24px,4vw,40px);max-width:980px}
-.hed h1{font:700 clamp(42px,8.4vw,112px)/.95 var(--sans);letter-spacing:-.035em;color:var(--hi);margin:16px 0 22px;text-wrap:balance}
-.hed .dek{font:italic clamp(21px,2.8vw,30px)/1.35 var(--serif);max-width:32ch}
-.hed .by{font:700 14px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-top:26px}
-.hero{margin:0 0 clamp(36px,6vw,72px)}
-.hero img{width:100%;max-height:78vh;object-fit:cover;border-radius:4px}
-.body{max-width:680px;margin:0 auto;font-size:clamp(18px,1.9vw,20px);line-height:1.62}
-.body>*+*{margin-top:1.05em}
-.body>p:first-child{font-size:1.18em;line-height:1.5}
-.body .q{font:700 1.06em/1.32 var(--sans);color:var(--hi);margin-top:2.1em;letter-spacing:-.005em}
-.body .q+p{margin-top:.7em}
-.body h2,.body h3,.body h4{font-family:var(--sans);font-weight:700;color:var(--hi);line-height:1.1;margin-top:2em;letter-spacing:-.015em}
-.body h2{font-size:clamp(30px,4vw,40px)}.body h3{font-size:clamp(24px,3vw,30px)}.body h4{font-size:21px}
-.body blockquote{font:700 clamp(28px,4.2vw,42px)/1.12 var(--sans);letter-spacing:-.02em;color:var(--ink);
-border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:.7em 0;margin:1.6em 0}
-.body blockquote p+p{margin-top:.5em}
-.body figure{margin:2em 0}
-.body figure img,.body>img{border-radius:4px;margin:0 auto}
-@media(min-width:900px){.body figure{margin-left:-90px;margin-right:-90px}}
-.body figcaption{font:700 13px/1.4 var(--sans);letter-spacing:.04em;margin-top:10px;opacity:.85}
-.body a{text-decoration-thickness:1px;text-underline-offset:3px}
-.body a:hover{color:var(--hi)}
-.body ul,.body ol{padding-left:1.3em}.body li+li{margin-top:.4em}
-.body hr{border:0;height:auto;text-align:center;margin:2.4em 0}
-.body hr::after{content:"✳ ✳ ✳";font:700 16px var(--sans);letter-spacing:.6em}
-.body pre{white-space:pre-wrap;font-size:15px}
+.hed{padding:40px 0 28px}
+.hed .meta{font-size:14px;color:var(--mute)}
+.hed h1{font:700 clamp(32px,7vw,48px)/1.06 var(--bold);letter-spacing:-.02em;margin:10px 0 14px;text-wrap:balance}
+.hed .dek{font:clamp(19px,2.6vw,22px)/1.4 var(--serif);color:#333}
+.hero{margin:0 0 32px}.hero img{width:100%;border-radius:6px}
+.body{font:19px/1.65 var(--serif)}
+.body>*+*{margin-top:1em}
+.body .q{font:700 17px/1.4 var(--sans);margin-top:2em}
+.body .q+p{margin-top:.5em}
+.body h2,.body h3,.body h4{font:700 24px/1.2 var(--bold);margin-top:1.8em;letter-spacing:-.01em}
+.body blockquote{font:700 clamp(24px,4.5vw,30px)/1.2 var(--bold);letter-spacing:-.015em;margin:1.6em 0;padding-left:18px;border-left:4px solid var(--ink)}
+.body figure{margin:1.8em 0}.body figure img,.body>img{border-radius:6px}
+.body figcaption{font:13px/1.4 var(--sans);color:var(--mute);margin-top:8px}
+.body a{text-underline-offset:3px}
+.body ul,.body ol{padding-left:1.3em}.body li+li{margin-top:.35em}
+.body hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
 .body .embed{position:relative;aspect-ratio:16/9}.body .embed.audio{aspect-ratio:auto;height:232px}
 .body .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:6px}
-.body .footnote{font-size:15px;display:flex;gap:.6em;border-top:1px solid var(--line);padding-top:.8em}
-.body .footnote p{margin:0}
-.body a.fn{font:700 .7em var(--sans);vertical-align:super;text-decoration:none}
-.end{text-align:center;font:700 22px var(--sans);margin:2.2em 0 0}
+.body .footnote{font:14px/1.5 var(--sans);color:var(--mute);display:flex;gap:.5em}
+.body a.fn{font-size:.7em;vertical-align:super;text-decoration:none}
 /* subscribe */
-.sub{margin:clamp(48px,8vw,96px) 0;padding:clamp(28px,5vw,56px);background:var(--ink);color:var(--bg);border-radius:18px}
-.sub h2{font:700 clamp(32px,5vw,56px)/1 var(--sans);letter-spacing:-.025em;max-width:14ch}
-.sub p{font-size:clamp(17px,2vw,20px);margin:14px 0 24px;max-width:40ch}
-.sub form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px}
-.sub input{flex:1 1 220px;min-width:0;height:56px;padding:0 18px;border:2px solid var(--bg);border-radius:12px;background:#fffdf0;
-color:#123;font:17px var(--serif)}
-.sub input:focus{outline:3px solid var(--bg);outline-offset:2px}
-.sub button{flex:0 0 auto;height:56px;padding:0 26px;border:0;border-radius:12px;background:var(--bg);color:var(--ink);
-font:700 17px var(--sans);cursor:pointer}
-.sub button:hover{background:var(--deep)}
-.sub small{display:block;margin-top:14px;font:700 12px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
-@media(max-width:480px){.sub button{flex:1 1 100%}}
-.more>h2{font:700 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding-bottom:14px;border-bottom:2px solid var(--ink)}
-footer{border-top:2px solid var(--ink);padding:26px 0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
-font:700 13px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase}
-footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+.sub{margin:48px 0;padding:24px;border:1px solid var(--line);border-radius:12px}
+.sub h2{font:700 22px/1.2 var(--bold)}
+.sub p{color:var(--mute);font-size:15px;margin:6px 0 16px}
+.sub form{display:flex;gap:8px}
+.sub input{flex:1;min-width:0;height:50px;padding:0 14px;border:1px solid #ccc;border-radius:10px;font:16px var(--sans);background:#fff;color:var(--ink)}
+.sub input:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:transparent}
+.sub button{height:50px;padding:0 20px;border:0;border-radius:10px;background:#000;color:#fff;font:700 16px var(--bold);cursor:pointer}
+.more h2{font:700 15px var(--bold);margin:0 0 4px}
+footer{padding:36px 0 48px;font-size:14px;color:var(--mute);display:flex;gap:18px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .sr{position:absolute;left:-9999px}
 """
 
@@ -416,58 +388,59 @@ def page(title, desc, path, body, image=None, og_type="website"):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{e(image)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2F7AA3">
 <link rel="icon" href="/img/favicon.png">
-<link rel="alternate" type="application/rss+xml" title="PappaPod Giornale" href="{FEED_URL}">
-<link rel="preload" href="/fonts/tiktoksans-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/giornale/giornale.css">
+<link rel="alternate" type="application/rss+xml" title="PappaPod Newsletter" href="{FEED_URL}">
+<link rel="stylesheet" href="/newsletter/newsletter.css">
 </head>
 <body>
 <div class="wrap">
-<nav class="top"><a class="home" href="/"><img src="/img/favicon.png" alt="" width="32" height="32">PappaPod</a><a class="cta" href="#iscriviti">Iscriviti</a></nav>
+<nav class="top"><a href="/"><img src="/img/cover.jpg" alt="" width="34" height="34">PappaPod</a><a class="cta" href="#iscriviti">Iscriviti</a></nav>
 {body}
-<footer><a href="/giornale/">Giornale</a><a href="/">Lo show: ascolta e guarda</a><a href="https://ig.me/m/pappapaolo">Instagram</a></footer>
+<footer><a href="/">Ascolta lo show</a><a href="/newsletter/">Newsletter</a><a href="https://www.instagram.com/pappa.pod/">Instagram</a></footer>
 </div>
 </body>
 </html>
 """
 
 
-def subscribe_block(heading="Il giornale, nella tua casella."):
+def subscribe_block():
     return f"""<section class="sub" id="iscriviti">
-<h2>{e(heading)}</h2>
-<p>Ogni intervista di PappaPod, messa per iscritto. Lo show, da leggere quando vuoi.</p>
+<h2>La newsletter di PappaPod</h2>
+<p>Le interviste dello show, da leggere. Gratis, nella tua email.</p>
 <form action="{SUBSCRIBE_ACTION}" method="post">
 <label class="sr" for="email">Email</label>
-<input id="email" type="email" name="email" placeholder="la tua email" autocomplete="email" required>
+<input id="email" type="email" name="email" placeholder="La tua email" autocomplete="email" required>
 <button type="submit">Iscriviti</button>
 </form>
-<small>Gratis. Ti disiscrivi quando vuoi.</small>
 </section>"""
 
 
-def issue_item(p, first=False):
-    lazy = "" if first else ' loading="lazy"'
-    img = f'<img src="{e(p["image"])}" alt=""{lazy} decoding="async">' if p.get("image") else ""
+def issue_item(p):
+    img = f'<img src="{e(p["image"])}" alt="" loading="lazy" decoding="async">' if p.get("image") else ""
     dek = f'<p class="dek">{e(p["subtitle"])}</p>' if p.get("subtitle") else ""
-    return (f'<li class="issue{" first" if first else ""}"><a href="/giornale/{p["slug"]}/">'
-            f'<div><p class="kicker">N° {p["n"]} · {fmt_date(p["date"])}</p><h2>{e(p["title"])}</h2>{dek}</div>{img}</a></li>')
+    return (f'<li class="item"><a href="/newsletter/{p["slug"]}/">{img}'
+            f'<div><p class="meta">{fmt_date(p["date"])}</p><h3>{e(p["title"])}</h3>{dek}</div></a></li>')
+
+
+def list_html(posts):
+    if not posts:
+        return '<p class="soon">La prima intervista esce a breve.</p>'
+    return '<ol class="list">' + "".join(issue_item(p) for p in posts) + "</ol>"
 
 
 def index_page(posts):
-    mast = f'<header class="mast"><h1>Giornale</h1><p>{e(TAGLINE)}</p></header>'
-    if posts:
-        items = "\n".join(issue_item(p, i == 0) for i, p in enumerate(posts))
-        body = f'{mast}\n<main><h1 class="sr">Tutti i numeri</h1><ol class="issues" reversed>\n{items}\n</ol></main>\n{subscribe_block()}'
-    else:
-        body = f"""{mast}
-<main class="empty">
-<div><p class="kicker">N° 1 · in arrivo</p><h2>Il primo numero sta arrivando.</h2>
-<p style="margin-top:20px">Stiamo trascrivendo le interviste di PappaPod. Lascia la tua email e te lo mandiamo appena esce.</p></div>
-<img src="/img/cover.jpg" width="900" height="900" alt="PappaPod con Paolo Puglielli">
-</main>
-{subscribe_block("Fatti trovare pronto.")}"""
-    return page("Giornale · PappaPod", TAGLINE, "/giornale/", body)
+    body = (f'<header class="nl-head"><h1>Newsletter</h1><p>{e(TAGLINE)}</p></header>\n'
+            f'<main>{list_html(posts)}</main>\n{subscribe_block()}')
+    return page("Newsletter · PappaPod", TAGLINE, "/newsletter/", body)
+
+
+def home_section(posts):
+    """The articles block under the buttons on the home page."""
+    return (f'<section class="home-nl"><div class="wrap">'
+            f'<header class="nl-head"><h2>Newsletter</h2><p>{e(TAGLINE)}</p></header>'
+            f'{list_html(posts[:6])}'
+            + ('<p style="margin-top:18px"><a href="/newsletter/">Tutte le interviste →</a></p>' if len(posts) > 6 else "")
+            + f'{subscribe_block()}</div></section>')
 
 
 def post_page(p, posts, known_slugs):
@@ -476,25 +449,28 @@ def post_page(p, posts, known_slugs):
     if p.get("image") and cdn_origin(p["image"]) not in {cdn_origin(u) for u in re.findall(r'src="([^"]+)"', body_html)}:
         hero = f'<figure class="hero"><img src="{e(p["image"])}" alt=""></figure>'
     dek = f'<p class="dek">{e(p["subtitle"])}</p>' if p.get("subtitle") else ""
-    by = f'<p class="by">Di {e(p["author"])}</p>' if p.get("author") else ""
     others = [q for q in posts if q["slug"] != p["slug"]][:3]
-    more = ""
-    if others:
-        more = ('<section class="more"><h2>Altri numeri</h2><ol class="issues">'
-                + "".join(issue_item(q) for q in others) + "</ol></section>")
+    more = ('<section class="more"><h2>Altre interviste</h2><ol class="list">'
+            + "".join(issue_item(q) for q in others) + "</ol></section>") if others else ""
     body = f"""<article>
-<header class="hed"><p class="kicker"><a href="/giornale/" style="text-decoration:none">Giornale</a> · N° {p["n"]} · {fmt_date(p["date"])}</p>
-<h1>{e(p["title"])}</h1>{dek}{by}</header>
+<header class="hed"><p class="meta">{fmt_date(p["date"])}</p><h1>{e(p["title"])}</h1>{dek}</header>
 {hero}
 <div class="body">
 {body_html}
-<p class="end" aria-hidden="true">✳</p>
 </div>
 </article>
 {subscribe_block()}
 {more}"""
-    return page(f'{p["title"]} · PappaPod Giornale', p.get("subtitle") or TAGLINE,
-                f'/giornale/{p["slug"]}/', body, image=p.get("image"), og_type="article")
+    return page(f'{p["title"]} · PappaPod', p.get("subtitle") or TAGLINE,
+                f'/newsletter/{p["slug"]}/', body, image=p.get("image"), og_type="article")
+
+
+def update_home(root, posts):
+    path = os.path.join(root, "index.html")
+    text = open(path, encoding="utf-8").read()
+    new = re.sub(r"<!--newsletter-->.*?<!--/newsletter-->",
+                 lambda m: "<!--newsletter-->" + home_section(posts) + "<!--/newsletter-->", text, flags=re.S)
+    return write_if_changed(path, new)
 
 # ---------------------------------------------------------------- main
 
@@ -522,7 +498,7 @@ def main():
 
     data = open(args.feed, "rb").read() if args.feed else fetch_feed(FEED_URL, args.soft_fail)
     feed_posts = parse_feed(data)
-    out = os.path.join(args.out, "giornale")
+    out = os.path.join(args.out, "newsletter")
     manifest_path = os.path.join(out, "posts.json")
 
     # Keep metadata of older posts that dropped out of the (paginated) feed.
@@ -547,8 +523,8 @@ def main():
     numbers = {m["slug"]: m["n"] for m in posts}
 
     changed = []
-    if write_if_changed(os.path.join(out, "giornale.css"), CSS.lstrip()):
-        changed.append("giornale.css")
+    if write_if_changed(os.path.join(out, "newsletter.css"), CSS.lstrip()):
+        changed.append("newsletter.css")
     if write_if_changed(os.path.join(out, "index.html"), index_page(posts)):
         changed.append("index.html")
     for p in feed_posts:
@@ -559,6 +535,8 @@ def main():
                           ensure_ascii=False, indent=1) + "\n"
     if write_if_changed(manifest_path, manifest):
         changed.append("posts.json")
+    if update_home(args.out, posts):
+        changed.append("home")
     print(f"{len(feed_posts)} post nel feed, {len(posts)} in archivio; aggiornati: {', '.join(changed) or 'niente'}")
 
 

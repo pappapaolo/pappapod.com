@@ -14,13 +14,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2F7AA3">
 <link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/newsletter/newsletter.css">
 <link rel="preload" href="/fonts/tiktoksans-bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"TT";src:url(/fonts/tiktoksans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{background:#2F7AA3;color:#FCF19C;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
+body{background:#fff}
+main.hero-home{background:#2F7AA3;color:#FCF19C;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main.hero-home{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
 .cover{display:block;width:min(100%,420px,calc(100dvh - 300px));min-width:200px;aspect-ratio:1;height:auto;border-radius:14px;object-fit:cover}
 .links{width:min(100%,420px);display:flex;flex-direction:column;gap:10px}
 .btn{display:flex;align-items:center;justify-content:center;gap:12px;height:56px;border-radius:14px;background:#000;color:#fff;text-decoration:none;font-family:"TT",-apple-system,sans-serif;font-weight:700;font-size:17px;transition:transform .12s}
@@ -28,10 +29,12 @@ main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align
 .btn svg{width:26px;height:26px;flex:none}
 .collab{font-size:13px;opacity:.85;text-align:center}
 .collab a{color:inherit;font-weight:600}
+.down{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:600 13px/1 -apple-system,sans-serif;color:#FCF19C;text-decoration:none;opacity:.8}
+.home-nl .nl-head{padding-top:56px}
 </style>
 </head>
 <body>
-<main>
+<main class="hero-home">
  <h1 style="position:absolute;left:-9999px">PappaPod con Paolo Puglielli</h1>
  <img class="cover" src="/img/cover.jpg" width="900" height="900" alt="PappaPod con Paolo Puglielli">
  <nav class="links">
@@ -40,6 +43,16 @@ main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align
   <a class="btn" href="https://youtu.be/Sl-lVsQuU88"><svg viewBox="0 0 24 24" aria-hidden="true"><rect y="3.5" width="24" height="17" rx="5" fill="#FF0033"/><path fill="#fff" d="M9.6 15.6V8.4l6.3 3.6z"/></svg>Guarda su YouTube</a>
  </nav>
  <p class="collab">Collab e ospiti: <a href="https://ig.me/m/pappapaolo">DM @pappapaolo</a></p>
+ <a class="down" href="#newsletter">Newsletter ↓</a>
 </main>
+<div id="newsletter"><!--newsletter--><section class="home-nl"><div class="wrap"><header class="nl-head"><h2>Newsletter</h2><p>Le interviste di PappaPod, da leggere. Lo show, ma scritto.</p></header><p class="soon">La prima intervista esce a breve.</p><section class="sub" id="iscriviti">
+<h2>La newsletter di PappaPod</h2>
+<p>Le interviste dello show, da leggere. Gratis, nella tua email.</p>
+<form action="https://pappapod.substack.com/api/v1/free?nojs=true" method="post">
+<label class="sr" for="email">Email</label>
+<input id="email" type="email" name="email" placeholder="La tua email" autocomplete="email" required>
+<button type="submit">Iscriviti</button>
+</form>
+</section></div></section><!--/newsletter--></div>
 </body>
 </html>
