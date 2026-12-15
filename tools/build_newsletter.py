@@ -90,8 +90,8 @@ def parse_feed(data):
         image = enc.get("url") if enc is not None and (enc.get("type") or "").startswith("image") else ""
         posts.append({
             "slug": slug,
-            "title": (item.findtext("title") or "").strip(),
-            "subtitle": (item.findtext("description") or "").strip(),
+            "title": html.unescape(item.findtext("title") or "").strip(),
+            "subtitle": html.unescape(item.findtext("description") or "").strip(),  # CDATA holds entities (&#242;)
             "author": (item.findtext("dc:creator", namespaces=NS) or "").strip(),
             "date": int(ts),
             "image": image,
