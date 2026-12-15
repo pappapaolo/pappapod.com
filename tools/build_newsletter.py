@@ -46,6 +46,8 @@ MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
 # ---------------------------------------------------------------- feed
 
 def fetch_feed(url, soft_fail=False):
+    # Substack's CDN serves /feed stale for a while after publishing; a query string bypasses it.
+    url += ("&" if "?" in url else "?") + f"nocache={int(time.time())}"
     req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (compatible; pappapod-newsletter/1.0; +https://pappapod.com/newsletter/)",
         "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.5",
@@ -506,7 +508,8 @@ def main():
     if os.path.exists(manifest_path):
         for m in json.load(open(manifest_path, encoding="utf-8")):
             known[m["slug"]] = m
-    feed_complete = len(feed_posts) < FEED_PAGE_SIZE
+    # An empty feed is more likely a stale cache than every post deleted: keep the archive.
+    feed_complete = 0 < len(feed_posts) < FEED_PAGE_SIZE
     if feed_complete:
         for slug in list(known):
             if slug not in {p["slug"] for p in feed_posts}:
