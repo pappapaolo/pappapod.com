@@ -393,7 +393,7 @@ def page(title, desc, path, body, image=None, og_type="website"):
 <div class="wrap">
 <nav class="top"><a href="/"><img src="/img/cover.jpg" alt="" width="34" height="34">PappaPod</a><a class="cta" href="#iscriviti">Iscriviti</a></nav>
 {body}
-<footer><a href="/">Ascolta lo show</a><a href="/newsletter/">Newsletter</a><a href="https://www.instagram.com/pappa.pod/">Instagram</a></footer>
+<footer><a href="/">Ascolta lo show</a><a href="/newsletter/">Newsletter</a><a href="https://www.instagram.com/pappa.pod/">Instagram</a><a href="https://www.tiktok.com/@pappa.pod">TikTok</a><a href="https://www.youtube.com/@pappapod">YouTube</a></footer>
 </div>
 </body>
 </html>

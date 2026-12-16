@@ -22,11 +22,15 @@
 body{background:#fff}
 main.hero-home{background:#2F7AA3;color:#FCF19C;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 main.hero-home{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
-.cover{display:block;width:min(100%,420px,calc(100dvh - 300px));min-width:200px;aspect-ratio:1;height:auto;border-radius:14px;object-fit:cover}
+.cover{display:block;width:min(100%,420px,calc(100dvh - 360px));min-width:200px;aspect-ratio:1;height:auto;border-radius:14px;object-fit:cover}
 .links{width:min(100%,420px);display:flex;flex-direction:column;gap:10px}
 .btn{display:flex;align-items:center;justify-content:center;gap:12px;height:56px;border-radius:14px;background:#000;color:#fff;text-decoration:none;font-family:"TT",-apple-system,sans-serif;font-weight:700;font-size:17px;transition:transform .12s}
 .btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.98)}
 .btn svg{width:26px;height:26px;flex:none}
+.socials{display:flex;gap:22px;justify-content:center}
+.socials a{color:#FCF19C;display:flex;width:44px;height:44px;align-items:center;justify-content:center;transition:transform .12s}
+.socials a:hover{transform:translateY(-1px)}
+.socials svg{width:26px;height:26px}
 .collab{font-size:13px;opacity:.85;text-align:center}
 .collab a{color:inherit;font-weight:600}
 .down{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:600 13px/1 -apple-system,sans-serif;color:#FCF19C;text-decoration:none;opacity:.8}
@@ -41,6 +45,11 @@ main.hero-home{position:relative;min-height:100vh;min-height:100dvh;display:flex
   <a class="btn" href="https://open.spotify.com/show/5gtnvWeXn9iUH0pM5c7UKO"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1ED760"/><path fill="#000" d="M17.5 17.3a.75.75 0 0 1-1 .25c-2.85-1.74-6.43-2.13-10.65-1.17a.75.75 0 1 1-.33-1.46c4.62-1.06 8.58-.6 11.74 1.33.36.22.47.69.25 1.05zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.26-2-8.23-2.59-12.08-1.42a.94.94 0 1 1-.55-1.8c4.4-1.33 9.87-.69 13.6 1.62.45.27.59.85.32 1.29zm.13-3.4C15.18 8.3 8.72 8.08 4.98 9.22a1.13 1.13 0 1 1-.65-2.16c4.29-1.3 11.42-1.05 15.92 1.62a1.13 1.13 0 0 1-1.15 1.94z"/></svg>Ascolta su Spotify</a>
   <a class="btn" href="https://podcasts.apple.com/it/podcast/pappapod/id6846901087"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#9B3BE0"/><path fill="#fff" d="M12 3.2a8.3 8.3 0 0 0-3.15 16 .7.7 0 0 0 .53-1.3 6.9 6.9 0 1 1 5.24 0 .7.7 0 0 0 .53 1.3A8.3 8.3 0 0 0 12 3.2zm0 3.1a5.2 5.2 0 0 0-2.6 9.7.65.65 0 1 0 .65-1.13 3.9 3.9 0 1 1 3.9 0 .65.65 0 1 0 .65 1.13A5.2 5.2 0 0 0 12 6.3zm0 2.9a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zm0 4.6c-.95 0-1.65.6-1.55 1.55l.43 4.6c.08.8.52 1.15 1.12 1.15s1.04-.35 1.12-1.15l.43-4.6c.1-.95-.6-1.55-1.55-1.55z"/></svg>Ascolta su Apple Podcasts</a>
   <a class="btn" href="https://youtu.be/Sl-lVsQuU88"><svg viewBox="0 0 24 24" aria-hidden="true"><rect y="3.5" width="24" height="17" rx="5" fill="#FF0033"/><path fill="#fff" d="M9.6 15.6V8.4l6.3 3.6z"/></svg>Guarda su YouTube</a>
+ </nav>
+ <nav class="socials" aria-label="Social">
+  <a href="https://www.tiktok.com/@pappa.pod" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.5V6.7a4.6 4.6 0 0 1-4.6-4.7z"/></svg></a>
+  <a href="https://www.instagram.com/pappa.pod/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a>
+  <a href="https://www.youtube.com/@pappapod" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg></a>
  </nav>
  <p class="collab">Collab e ospiti: <a href="https://ig.me/m/pappapaolo">DM @pappapaolo</a></p>
  <a class="down" href="#newsletter">Newsletter ↓</a>
